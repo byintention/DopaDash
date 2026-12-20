@@ -1,0 +1,61 @@
+# ---> macOS
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon must end with two \r
+Icon
+
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ---> CodeKit
+# General CodeKit files to ignore
+config.codekit
+config.codekit3
+/min
+
+vendor/
+.phpunit.result.cache
+.phpunit.cache/
+.env
+
+# Runtime data (created on first request / local debugging)
+secure/dashboard.db
+secure/dashboard.db-wal
+secure/dashboard.db-shm
+src/cache/rss/*.json
+.cursor/debug.log
+
+# Node.js
+node_modules/
+dist/
+
+# Vite build output (keep structure, ignore generated files)
+public/assets/js/*.js
+public/assets/css/*.css
+!public/assets/css/pico.css
+
+# Basecamp API documentation (reference only, not part of project)
+bc3-api-master/
+
+# Obsolete files
+/obsolete/

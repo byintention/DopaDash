@@ -1,0 +1,16 @@
+---
+description: Pico.css plus project classes; no inline styles
+globs: **/*.{vue,html,php,css}
+alwaysApply: false
+---
+# Styling
+
+Use **Pico.css** for native elements (`button`, `table`, `article`, `label`, `.grid`, `.primary`, `.secondary`, `.small-text`). Project look lives in `resources/css/main.css`.
+
+- Do not put `style=""` or `:style` on HTML elements.
+- Reuse existing classes (`empty-state`, `skeleton-loader`, `widgetSettings`, `settings-row`, `muted`, `hint`, `text-right`, `widget-*`).
+- If a look is missing, add a class in `main.css` (Pico tokens such as `var(--muted-color)` and `var(--primary)`). Do not invent a one-off class that is unused in CSS.
+- Prefer semantic HTML (`<article>`, `<nav>`, `<small>`).
+- Never add emojis to code or documentation.
+
+Reference: https://picocss.com/docs/

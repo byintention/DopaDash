@@ -1,0 +1,9 @@
+---
+description: Ensure the agent understands the project structure before editing
+globs: **/*
+alwaysApply: true
+---
+# Context & Search First
+- NEVER suggest changes without first using Grep or Read to find existing implementations.
+- If you are unsure how a Basecamp API call or a specific SQLite query is handled elsewhere, SEARCH for it.
+- Read the relevant `composer.json` and `package.json` to understand available versions and libraries before suggesting new ones.

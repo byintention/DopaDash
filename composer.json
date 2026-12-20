@@ -1,0 +1,33 @@
+{
+    "name": "your-project/dashboard",
+    "description": "Secure Personal Dashboard Application",
+    "type": "project",
+    "require": {
+        "php": ">=8.3",
+        "johngrogg/ics-parser": "^3.5",
+        "league/oauth2-client": "^2.9",
+        "firebase/php-jwt": "^7.0",
+        "vlucas/phpdotenv": "^5.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        },
+        "classmap": [
+            "src/Services/AuthService.php",
+            "src/Controllers/BaseController.php",
+            "src/Controllers/AuthController.php",
+            "src/Controllers/ApiController.php",
+            "src/Middleware/AuthMiddleware.php",
+            "src/Utils/Router.php",
+            "secure/database.php"
+        ]
+    },
+    "scripts": {
+        "start": "php -S localhost:8080 -t public",
+        "test": "phpunit --testdox --colors=always"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    }
+}

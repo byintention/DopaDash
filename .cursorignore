@@ -1,0 +1,13 @@
+# Extra exclusions for Cursor indexing / Agent / @ mentions.
+# Cursor already ignores .gitignore and a default list (node_modules/,
+# lockfiles, .env*). Listing node_modules here does not reduce context further.
+
+# Retired code — do not pull into agent context
+/obsolete/
+
+# Upstream API dump, reference only
+/bc3-api-master/
+
+# Local debug traces and RSS cache
+.cursor/debug.log
+src/cache/rss/

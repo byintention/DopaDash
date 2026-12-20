@@ -1,0 +1,12 @@
+---
+description: PHP coding standards and security protocols
+globs: **/*.php
+---
+# PHP & Security
+- Follow **PSR-12** coding standards strictly.
+- **Security:** - ALWAYS use prepared statements with SQLite (PDO). 
+  - Sanitize all inputs before using them in the Basecamp API or DB queries.
+  - Follow OWASP Top 10 guidelines for PHP.
+- **References:**
+  - Mozilla Web Docs (MDN) for web standards.
+  - Google Web Fundamentals for performance best practices.
