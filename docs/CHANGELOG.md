@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20
+
+- Added a manual GitHub Actions deployment workflow (`.github/workflows/deploy-live.yml`) that builds Composer and Vite assets, then deploys the production tree over FTPS using the `LIVE_FTP_USERNAME` / `LIVE_FTP_PASSWORD` repository secrets while excluding dev files, local `.env`, databases, and caches.
+
 ## 2026-12-18
 
 - Fixed the production asset lookup in `templates/dashboard.php`: Vite writes the manifest entry as `js/main.js`, not `resources/js/main.js`, so production pages would have loaded no JS/CSS. Added a test validating the manifest entry/files and the fresh build without `console.debug`.

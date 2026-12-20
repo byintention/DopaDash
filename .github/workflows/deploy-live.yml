@@ -1,0 +1,82 @@
+name: Deploy to Live (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, curl, sqlite3
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftp.byintention.co
+          protocol: ftps
+          username: ${{ secrets.LIVE_FTP_USERNAME }}
+          password: ${{ secrets.LIVE_FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: /dash.byintention.co/
+          # Keep the server's .env, database, and other non-repo files intact.
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git/**
+            **/.github/**
+            **/.gitea/**
+            **/.cursor/**
+            **/.vscode/**
+            **/node_modules/**
+            **/tests/**
+            **/docs/**
+            **/bc3-api-master/**
+            **/obsolete/**
+            **/.phpunit.cache/**
+            **/resources/**
+            **/.env
+            **/.env.*
+            **/.gitignore
+            **/.cursorignore
+            **/.DS_Store
+            **/AGENTS.md
+            **/DEPLOYMENT.md
+            **/README.md
+            **/phpunit.xml
+            **/.phpunit.result.cache
+            **/package.json
+            **/package-lock.json
+            **/vite.config.js
+            **/secure/*.db
+            **/secure/*.db-*
+            **/src/cache/rss/*.json
