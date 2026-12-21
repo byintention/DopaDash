@@ -41,5 +41,13 @@ return [
             'token_url' => 'https://launchpad.37signals.com/authorization/token',
             'api_url' => 'https://3.basecampapi.com'
         ]
+    ],
+
+    // WordPress CVE widget (server-side credentials only)
+    'wordpress_cve' => [
+        'mainwp_url' => (string) ($envValue('MAINWP_URL') ?: ''),
+        'mainwp_api_key' => (string) ($envValue('MAINWP_API_KEY') ?: ''),
+        'cache_dir' => dirname(__DIR__) . '/storage/cache/wp-vulns',
+        'plugin_cache_ttl' => 86400
     ]
 ];

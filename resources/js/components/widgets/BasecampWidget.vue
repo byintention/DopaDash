@@ -17,6 +17,7 @@
           <a 
             :href="widgetData.auth_url || '/oauth/basecamp/authorize'" 
             class="primary connect-action"
+            role="button"
           >
             Connect Basecamp
           </a>

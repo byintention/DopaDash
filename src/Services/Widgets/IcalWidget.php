@@ -30,7 +30,7 @@ class IcalWidget implements WidgetInterface {
             if ($data) {
                 $decoded = json_decode($data, true);
                 if (is_array($decoded)) {
-                    $feeds = $decoded;
+                    $feeds = $this->normalizeFeeds($decoded);
                 }
             }
         }
@@ -45,12 +45,7 @@ class IcalWidget implements WidgetInterface {
                     $url = 'https://' . substr($url, 9);
                 }
                 
-                $ical = new ICal($url, [
-                    'defaultSpan' => 2,
-                    'defaultTimeZone' => date_default_timezone_get(),
-                ]);
-                
-                $todayEvents = $this->getTodayEvents($ical);
+                $todayEvents = $this->fetchTodayEvents($url);
                 $events = array_merge($events, $todayEvents);
                 
                 // Limit total events to prevent memory issues
@@ -79,6 +74,64 @@ class IcalWidget implements WidgetInterface {
         ];
     }
     
+    protected function fetchTodayEvents(string $url): array
+    {
+        $ical = new ICal($url, [
+            'defaultSpan' => 2,
+            'defaultTimeZone' => date_default_timezone_get(),
+        ]);
+
+        return $this->getTodayEvents($ical);
+    }
+
+    /**
+     * Accept both the current { feeds: [...] } shape and legacy plain lists.
+     */
+    private function normalizeFeeds(array $value): array
+    {
+        if (isset($value['feeds']) && is_array($value['feeds'])) {
+            $candidates = $value['feeds'];
+        } elseif (array_is_list($value)) {
+            $candidates = $value;
+        } else {
+            $candidates = [];
+        }
+
+        $feeds = [];
+        $seen = [];
+
+        foreach ($candidates as $candidate) {
+            if (!is_array($candidate)) {
+                continue;
+            }
+
+            if (!isset($candidate['url']) && (isset($candidate['feeds']) || array_is_list($candidate))) {
+                foreach ($this->normalizeFeeds($candidate) as $nestedFeed) {
+                    $url = $nestedFeed['url'];
+                    if (!isset($seen[$url])) {
+                        $seen[$url] = true;
+                        $feeds[] = $nestedFeed;
+                    }
+                }
+                continue;
+            }
+
+            if (!isset($candidate['url']) || !is_string($candidate['url'])) {
+                continue;
+            }
+
+            $url = trim($candidate['url']);
+            if ($url === '' || isset($seen[$url])) {
+                continue;
+            }
+
+            $seen[$url] = true;
+            $feeds[] = ['url' => $url];
+        }
+
+        return $feeds;
+    }
+
     private function getTodayEvents($ical): array {
         $events = [];
         $now = new \DateTime('now');

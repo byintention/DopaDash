@@ -16,6 +16,21 @@ vi.mock('@/composables/useApi', () => ({
 import BasecampWidget from '../BasecampWidget.vue'
 
 describe('BasecampWidget', () => {
+  it('renders the connect action as a primary button link', () => {
+    const wrapper = mount(BasecampWidget, {
+      props: {
+        widgetData: { connected: false },
+        mode: 'main'
+      }
+    })
+
+    const connect = wrapper.find('.connect-action')
+    expect(connect.element.tagName).toBe('A')
+    expect(connect.classes()).toContain('primary')
+    expect(connect.attributes('role')).toBe('button')
+    expect(connect.attributes('href')).toBe('/oauth/basecamp/authorize')
+  })
+
   it('renders account tabs and groups todos under projects', async () => {
     const wrapper = mount(BasecampWidget, {
       props: {

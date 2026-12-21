@@ -663,10 +663,21 @@ button[role="button"] {
     }
     mark {
       background-color: var(--pico-color-indigo-500);
+      border-radius: 999px;
       color: #fff;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.4;
+      padding: 0.1rem 0.55rem;
     }
     tbody tr {
       cursor: move;
+    }
+    th:first-child,
+    td:first-child {
+      white-space: nowrap;
+      width: 1%;
     }
   }
 
@@ -833,7 +844,13 @@ button[role="button"] {
 /* iCal Widget */
 .ical-widget-time {
   background-color: var(--pico-color-green-500);
+  border-radius: 999px;
   color: #fff;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0.1rem 0.55rem;
   mark {
     background-color: var(--pico-color-indigo-500);
   }
@@ -1432,7 +1449,7 @@ button[role="button"] {
 
 .widget-rss .feed-item h4 {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
   margin: 0 0 0.25rem 0;
 }
 
@@ -1559,6 +1576,202 @@ button[role="button"] {
   margin-bottom: 0;
 }
 
+/* WordPress CVE Widget - Component Specific */
+.widget-wordpresscve .wp-cve-summary {
+  background: var(--card-sectionning-background-color);
+  border-left: 4px solid #dc2626;
+  border-radius: var(--border-radius);
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.widget-wordpresscve .wp-cve-summary.all-clear {
+  border-left-color: #16a34a;
+}
+
+.widget-wordpresscve .wp-cve-summary-text {
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.widget-wordpresscve .wp-cve-updated {
+  color: var(--muted-color);
+  display: block;
+  font-size: 0.75rem;
+}
+
+.widget-wordpresscve .wp-cve-message {
+  border-radius: var(--border-radius);
+  margin-bottom: 0.75rem;
+}
+
+.widget-wordpresscve .wp-cve-warnings {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.widget-wordpresscve .wp-cve-warnings li {
+  list-style: none;
+  margin: 0;
+}
+
+.widget-wordpresscve .wp-cve-warnings .message-info {
+  border-radius: var(--border-radius);
+  margin: 0;
+}
+
+.widget-wordpresscve .wp-cve-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-wordpresscve .wp-cve-item {
+  border: 1px solid var(--muted-border-color);
+  border-radius: var(--border-radius);
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.widget-wordpresscve .wp-cve-item-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.widget-wordpresscve .wp-cve-badge {
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+}
+
+.widget-wordpresscve .wp-cve-badge.critical {
+  background-color: #b91c1c;
+}
+
+.widget-wordpresscve .wp-cve-badge.high {
+  background-color: #c2410c;
+}
+
+.widget-wordpresscve .wp-cve-badge.medium {
+  background-color: #a16207;
+}
+
+.widget-wordpresscve .wp-cve-badge.low {
+  background-color: #0369a1;
+}
+
+.widget-wordpresscve .wp-cve-badge.none {
+  background-color: #4b5563;
+}
+
+.widget-wordpresscve .wp-cve-slug {
+  overflow-wrap: anywhere;
+}
+
+.widget-wordpresscve .wp-cve-title {
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.widget-wordpresscve .wp-cve-meta {
+  color: var(--muted-color);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.widget-wordpresscve .wp-cve-fix {
+  font-size: 0.875rem;
+  margin: 0 0 0.5rem;
+}
+
+.widget-wordpresscve .wp-cve-hit-count {
+  color: var(--muted-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.widget-wordpresscve .wp-cve-hits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-wordpresscve .wp-cve-hits li {
+  align-items: center;
+  background: var(--card-sectionning-background-color);
+  border-radius: var(--border-radius);
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.15rem 0.4rem;
+}
+
+.widget-wordpresscve .wp-cve-version {
+  color: var(--muted-color);
+  font-family: "Menlo", "Consolas", "Roboto Mono", "Ubuntu Monospace", "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-wordpresscve .wp-cve-inactive {
+  color: #c2410c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.widget-wordpresscve .wp-cve-more,
+.widget-wordpresscve .wp-cve-more-all {
+  font-size: 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0.6rem;
+  width: auto;
+}
+
+.widget-wordpresscve .wp-cve-more-all {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.widget-wordpresscve .wp-cve-checkbox {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.widget-wordpresscve .wp-cve-checkbox input {
+  margin: 0;
+}
+
+.widget-wordpresscve .wp-cve-save-message {
+  color: #16a34a;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
 /* Basecamp Widget - Component Specific */
 .widget-basecamp .account-section {
   margin-bottom: 1.5rem;
@@ -1566,6 +1779,10 @@ button[role="button"] {
 
 .widget-basecamp .todo-due {
   background: #c00;
+}
+
+.widget-basecamp .empty-state .message-negative {
+  text-align: left;
 }
 
 /* Login Screen - Component Specific */

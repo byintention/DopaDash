@@ -104,6 +104,7 @@ class ApiController extends BaseController {
             'serverstatus' => 'ServerStatus',
             'timetracking' => 'TimeTracking',
             'basecamp' => 'Basecamp',
+            'wordpresscve' => 'WordPressCve',
         ];
         
         if (isset($patterns[strtolower($name)])) {

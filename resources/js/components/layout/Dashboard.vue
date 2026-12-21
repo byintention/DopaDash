@@ -82,6 +82,7 @@ import IcalWidget from '../widgets/IcalWidget.vue'
 import ServerStatusWidget from '../widgets/ServerStatusWidget.vue'
 import TimeTrackingWidget from '../widgets/TimeTrackingWidget.vue'
 import BasecampWidget from '../widgets/BasecampWidget.vue'
+import WordPressCveWidget from '../widgets/WordPressCveWidget.vue'
 
 const emit = defineEmits(['logout'])
 
@@ -119,7 +120,8 @@ const widgetComponents = {
   'widget-ical': IcalWidget,
   'widget-serverstatus': ServerStatusWidget,
   'widget-timetracking': TimeTrackingWidget,
-  'widget-basecamp': BasecampWidget
+  'widget-basecamp': BasecampWidget,
+  'widget-wordpresscve': WordPressCveWidget
 }
 
 const updateWidgetData = async (uid, data) => {

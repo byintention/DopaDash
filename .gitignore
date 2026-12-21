@@ -43,6 +43,7 @@ secure/dashboard.db
 secure/dashboard.db-wal
 secure/dashboard.db-shm
 src/cache/rss/*.json
+storage/cache/wp-vulns/
 .cursor/debug.log
 
 # Node.js

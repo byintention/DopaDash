@@ -90,8 +90,9 @@ describe('RssWidget', () => {
 
     const badge = wrapper.find('.feed-source')
     expect(badge.exists()).toBe(true)
+    expect(badge.element.tagName).toBe('MARK')
     expect(badge.text()).toBe('bbc.co.uk')
-    expect(badge.attributes('href')).toBe(itemLink)
+    expect(wrapper.find('.feed-source-link').attributes('href')).toBe(itemLink)
     expect(badge.classes().some(c => /^feed-source-\d+$/.test(c))).toBe(true)
     expect(wrapper.text()).not.toContain(itemLink)
   })
@@ -121,6 +122,7 @@ describe('RssWidget', () => {
 
     const badges = wrapper.findAll('.feed-source')
     expect(badges).toHaveLength(3)
+    expect(badges.every(badge => badge.element.tagName === 'MARK')).toBe(true)
     expect(badges[0].text()).toBe('example.com')
     expect(badges[1].text()).toBe('example.com')
     expect(badges[0].classes()).toEqual(badges[1].classes())

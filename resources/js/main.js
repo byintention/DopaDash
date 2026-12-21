@@ -3,6 +3,7 @@ import App from './App.vue'
 
 // Import CSS
 import '../css/pico.css'
+import '../css/pico.colors.min.css'
 import '../css/main.css'
 
 // Import moment.js for date handling (used by widgets)

@@ -82,6 +82,14 @@ class ApiControllerTest extends TestCase {
         $this->assertNull($method->invoke($controller, '../secrets.json'));
         $this->assertSame('2026/01/01/entries.json', $method->invoke($controller, '2026/01/01/entries.json'));
     }
+
+    public function testConvertToCamelCaseMapsWordPressCve(): void {
+        $controller = new ApiController($this->mockDb, $this->mockAuthService);
+        $method = new ReflectionMethod(ApiController::class, 'convertToCamelCase');
+        $method->setAccessible(true);
+
+        $this->assertSame('WordPressCve', $method->invoke($controller, 'wordpresscve'));
+    }
     
     protected function tearDown(): void {
         unset($_SESSION);

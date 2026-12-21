@@ -39,9 +39,10 @@
                   :href="item.link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="feed-source"
-                  :class="sourceClass(item.link)"
-                >{{ sourceName(item.link) }}</a>
+                  class="feed-source-link"
+                >
+                  <mark class="feed-source" :class="sourceClass(item.link)">{{ sourceName(item.link) }}</mark>
+                </a>
                 <small v-if="item.pubDate" class="muted">
                   {{ item.pubDate }}
                 </small>

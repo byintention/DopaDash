@@ -42,7 +42,21 @@ SESSION_LIFETIME=7200
 BASECAMP_CLIENT_ID=your_client_id
 BASECAMP_CLIENT_SECRET=your_client_secret
 BASECAMP_REDIRECT_URI=https://your-subdomain.example.com/oauth/basecamp/callback
+
+# WordPress CVE widget (optional)
+MAINWP_URL=https://mainwp.example.com
+MAINWP_API_KEY=your_mainwp_api_key
 ```
+
+For the WordPress CVE widget, `MAINWP_URL` is the MainWP Dashboard base URL (no `/index.php`). The widget reads a cached report; it never calls MainWP or WPVulnerability during a page request.
+
+Add a cron job for the refresh command (the schedule should match how often you want the report updated):
+
+```cron
+15 7 * * 1-5 cd /home/username/subdomain.example.com && /usr/bin/php bin/refresh-wp-vulns.php
+```
+
+The job reads `.env`, updates the MainWP inventory, checks plugin vulnerabilities, and atomically replaces the report under `storage/cache/wp-vulns/`. A failed refresh keeps the previous report visible and records the error in the widget. Do not expose that directory through the web server.
 
 Generate `APP_SECRET_KEY`:
 
@@ -68,6 +82,8 @@ Upload:
 
 ```
 /home/username/subdomain.example.com/
+├── bin/
+│   └── refresh-wp-vulns.php
 ├── config/
 ├── public/              # web root
 │   ├── .htaccess
@@ -75,6 +91,7 @@ Upload:
 │   └── assets/          # output of npm run build
 ├── secure/              # not web-accessible
 ├── src/
+├── storage/             # not web-accessible (WordPress CVE cache)
 ├── templates/
 ├── vendor/
 ├── .env
@@ -93,14 +110,14 @@ There is no project-root `.htaccess`. Rewrites live in `public/.htaccess`.
 ## Step 5: File Permissions
 
 ```bash
-chmod 755 secure/ src/cache src/cache/rss
+chmod 755 secure/ src/cache src/cache/rss storage storage/cache
 chmod 644 public/.htaccess .env
 chown www-data:www-data secure/ src/cache/rss   # or your PHP user
 ```
 
 The SQLite file is created on first request. Do not chmod a `dashboard.db` that does not exist yet. The web user must be able to create and write `secure/dashboard.db` (and WAL/SHM siblings).
 
-RSS feed cache is written under `src/cache/rss/`.
+RSS feed cache is written under `src/cache/rss/`. The WordPress CVE report is written under `storage/cache/wp-vulns/` by the CLI cron job and must be readable by the web server user. Run the cron job as the same user where possible, or make the directory and files readable by both.
 
 ## Step 6: Verify `public/.htaccess`
 
@@ -159,6 +176,7 @@ The dashboard stays blocked until you set a new password (minimum 10 characters)
 - [ ] Database writes work (add a habit or goal)
 - [ ] HTTPS works if enabled
 - [ ] RSS widget can refresh (cache directory writable)
+- [ ] WordPress CVE cron job runs and the widget shows a report
 
 ## Alternative Setup (If You Can't Change Document Root)
 
@@ -201,6 +219,13 @@ If you still flatten:
 
 - `BASECAMP_CLIENT_ID` / `BASECAMP_CLIENT_SECRET` set
 - `BASECAMP_REDIRECT_URI` matches the live URL and the Basecamp integration
+
+### WordPress CVE widget
+
+- `MAINWP_URL` and `MAINWP_API_KEY` set in `.env`
+- `php bin/refresh-wp-vulns.php` runs without errors
+- `storage/cache/wp-vulns/` is outside the web root and readable by the PHP web user
+- Cron uses the PHP CLI binary with the required curl and json extensions
 
 ## Security Checklist
 

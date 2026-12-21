@@ -111,7 +111,9 @@ const form = ref({
 })
 
 const hasInitialData = computed(() => {
-  return props.widgetData && props.widgetData.events && props.widgetData.events.length > 0
+  if (!props.widgetData) return false
+  return (Array.isArray(props.widgetData.events) && props.widgetData.events.length > 0)
+    || Array.isArray(props.widgetData.feeds)
 })
 
 const sortedEvents = computed(() => {

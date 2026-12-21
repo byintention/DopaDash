@@ -30,4 +30,26 @@ class ProductionAssetsTest extends TestCase {
         $bundle = file_get_contents($root . '/public/assets/' . $entry['file']);
         $this->assertStringNotContainsString('console.debug', $bundle);
     }
+
+    public function testPicoColorUtilitiesAreBundledLocally(): void {
+        $root = dirname(__DIR__, 2);
+        $this->assertFileExists($root . '/resources/css/pico.colors.min.css');
+        $this->assertStringContainsString(
+            "import '../css/pico.colors.min.css'",
+            file_get_contents($root . '/resources/js/main.js')
+        );
+
+        $manifest = json_decode(file_get_contents($root . '/public/assets/.vite/manifest.json'), true);
+        $entry = $manifest['js/main.js'] ?? $manifest['resources/js/main.js'] ?? null;
+        $this->assertIsArray($entry);
+        $css = '';
+        foreach ($entry['css'] ?? [] as $cssFile) {
+            $css .= file_get_contents($root . '/public/assets/' . $cssFile);
+        }
+        $this->assertStringContainsString('.pico-background-red-600', $css);
+        $this->assertStringContainsString('--pico-color-indigo-500', $css);
+
+        $template = file_get_contents($root . '/templates/dashboard.php');
+        $this->assertStringNotContainsString('pico@2/css/pico.colors.min.css', $template);
+    }
 }

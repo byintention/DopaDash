@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-21
+
+- Added the WordPress CVE widget: reads a cached report of MainWP plugin versions joined against WPVulnerability records, filters by a per-user CVSS threshold, marks inactive installations, and shows degraded/partial refresh warnings while retaining the last good report on failure.
+- Added `bin/refresh-wp-vulns.php` for the scheduled refresh, plus `MAINWP_URL` / `MAINWP_API_KEY` configuration, deployment/cron notes, and isolated PHPUnit/Vitest coverage for matching, clients, sync, widget output, and UI states.
+- Fixed the iCal widget failing to show newly added feeds: the backend now reads both `{ feeds: [...] }` and legacy plain feed lists, the frontend keeps feeds in a stable array, and tests cover the saved shape and add-feed flow.
+- Left-aligned the Basecamp widget's "Not connected to Basecamp" message inside the centred empty state.
+- Styled the Basecamp "Connect Basecamp" link as a Pico primary button using `role="button"`.
+- Bundled Pico's colour utility stylesheet locally and imported it with the app CSS, so logout buttons, calendar time pills, goal marks, and info messages pick up `pico-background-*` classes and `--pico-color-*` variables in local Vite and production builds without relying on a CDN.
+- Rounded the calendar and goals pills to match the CVE badge, and switched the CVE severity badge and RSS source pills to `<mark>` markup.
+- Changed RSS feed item titles to regular font weight.
+- Narrowed the Goals widget timescale column to fit its pill content.
+
 ## 2026-12-20
 
 - Added a manual GitHub Actions deployment workflow (`.github/workflows/deploy-live.yml`) that builds Composer and Vite assets, then deploys the production tree over FTPS using the `LIVE_FTP_USERNAME` / `LIVE_FTP_PASSWORD` repository secrets while excluding dev files, local `.env`, databases, and caches.

@@ -1,21 +1,26 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
+
+const api = {
+  get: vi.fn(),
+  post: vi.fn()
+}
 
 vi.mock('@/composables/useApi', () => ({
-  useApi: () => ({
-    api: {
-      get: vi.fn(),
-      post: vi.fn()
-    }
-  })
+  useApi: () => ({ api })
 }))
 
 import IcalWidget from '../IcalWidget.vue'
 
 describe('IcalWidget', () => {
+  beforeEach(() => {
+    api.get.mockReset()
+    api.post.mockReset()
+  })
+
   it('renders all-day events first in a table', () => {
     const wrapper = mount(IcalWidget, {
       props: {
@@ -45,5 +50,36 @@ describe('IcalWidget', () => {
     expect(rows[1].text()).toContain('Morning Meeting')
     expect(rows[1].findAll('td')).toHaveLength(2)
     expect(rows[1].find('mark').exists()).toBe(true)
+  })
+
+  it('adds a feed and shows it in the configured list', async () => {
+    api.post.mockResolvedValue({ data: { success: true } })
+    api.get.mockResolvedValue({
+      data: {
+        'widget-ical': {
+          feeds: [{ url: 'https://ticktick.com/pub/calendar/feeds/ulb0gtm2qtd2/basic.ics' }],
+          events: []
+        }
+      }
+    })
+
+    const wrapper = mount(IcalWidget, {
+      props: {
+        widgetData: { feeds: [], events: [] },
+        mode: 'settings'
+      }
+    })
+
+    await wrapper.find('input[type="url"]').setValue('https://ticktick.com/pub/calendar/feeds/ulb0gtm2qtd2/basic.ics')
+    await wrapper.find('button.primary').trigger('click')
+    await flushPromises()
+
+    expect(api.post).toHaveBeenCalledWith(
+      '/writeWidgetData',
+      { feeds: [{ url: 'https://ticktick.com/pub/calendar/feeds/ulb0gtm2qtd2/basic.ics' }] },
+      { params: { widget: 'widget-ical', path: 'settings.json' } }
+    )
+    expect(api.get).toHaveBeenCalledWith('/services/widgets/ical')
+    expect(wrapper.emitted('update-data')).toBeTruthy()
   })
 })

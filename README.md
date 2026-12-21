@@ -11,6 +11,7 @@ A secure, modern personal dashboard built with PHP, Vue.js, and SQLite3. Feature
 - Goals
 - Habit Tracker
 - RSS Feed
+- WordPress CVE (MainWP plugin inventory checked against WPVulnerability)
 - Basecamp API - list projects, lists your open tasks - https://launchpad.37signals.com/integrations
 - Time Tracking
 

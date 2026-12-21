@@ -25,6 +25,8 @@ class AppConfigTest extends TestCase {
         $_ENV['BASECAMP_REDIRECT_URI'] = 'http://localhost:9000/oauth/basecamp/callback';
         $_ENV['SESSION_LIFETIME'] = '3600';
         $_ENV['APP_DEBUG'] = 'false';
+        $_ENV['MAINWP_URL'] = 'https://mainwp.example.com';
+        $_ENV['MAINWP_API_KEY'] = 'mainwp-test-key';
 
         $config = require __DIR__ . '/../../../config/app.php';
 
@@ -36,6 +38,8 @@ class AppConfigTest extends TestCase {
         $this->assertSame('client-id', $config['oauth']['basecamp']['client_id']);
         $this->assertSame('client-secret', $config['oauth']['basecamp']['client_secret']);
         $this->assertSame('http://localhost:9000/oauth/basecamp/callback', $config['oauth']['basecamp']['redirect_uri']);
+        $this->assertSame('https://mainwp.example.com', $config['wordpress_cve']['mainwp_url']);
+        $this->assertSame('mainwp-test-key', $config['wordpress_cve']['mainwp_api_key']);
     }
 
     public function testDebugTrueWhenAppDebugIsTrue(): void {

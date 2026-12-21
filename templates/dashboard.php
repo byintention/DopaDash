@@ -14,8 +14,8 @@
         $vitePort = $_ENV['VITE_PORT'] ?? '5173';
         ?>
         <link rel="stylesheet" href="http://localhost:<?= $vitePort ?>/css/pico.css">
+        <link rel="stylesheet" href="http://localhost:<?= $vitePort ?>/css/pico.colors.min.css">
         <link rel="stylesheet" href="http://localhost:<?= $vitePort ?>/css/main.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css">
         <script type="module" src="http://localhost:<?= $vitePort ?>/@vite/client"></script>
         <script type="module" src="http://localhost:<?= $vitePort ?>/js/main.js"></script>
         <?php
@@ -42,7 +42,6 @@
             ?>
             <link rel="stylesheet" href="/assets/css/main.css">
             <link rel="stylesheet" href="/assets/css/pico.css">
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css">
             <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
